@@ -9,7 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.4.2",
+    "@prisma/client": "^7.4.2",
+    "bcrypt": "^6.0.0",
+    "ethers": "^6.16.0",
+    "formidable": "^3.5.4",
+    "iron-session": "^8.0.4",
     "next": "16.1.6",
+    "pg": "^8.20.0",
+    "prisma": "^7.4.2",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },

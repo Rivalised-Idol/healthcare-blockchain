@@ -1,40 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Healthcare Blockchain System
 
-## Getting Started
+Group 12 (TAYYEBA, YUSUF, HAMID)
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js
+- PostgreSQL
+- Prisma ORM
+- iron-session
+- bcrypt
+- ethers
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features Implemented
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- Patient and doctor registration
+- Login and logout
+- Protected dashboards
+- Patient medical record upload
+- Record listing and viewing
+- Record deletion by patient
+- Doctor access request creation
+- Patient approval/rejection of doctor requests
+- Doctor viewing of approved files
+- Human-friendly `patientCode` and `recordCode`
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Requirements
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+Make sure these are installed:
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js
+- npm (run npm install in VSCode terminal)
+- PostgreSQL (download this please, then create a database like this by using psql in VSCode project's terminal: CREATE DATABASE healthcare_blockchain;)
+- Git
 
-## Learn More
+## Local Setup
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Clone the project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+git clone https://github.com/Rivalised-Idol/healthcare-blockchain.git
+cd healthcare-blockchain
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+LONGER MESSAGE IN CASE PREVIOUS ONE WASN'T OBVIOUS XD.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Hey guys, I’ve finished the local full-stack setup for our healthcare blockchain project on my side. You do not need to create a new Next.js project from scratch, because the project already exists in the codebase I’ll share with you. You just need to clone the repo and set it up locally on your own machine.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Before running the project, please make sure you have Node.js, PostgreSQL, Git, and VSCode installed.
+
+After cloning the repository, open the project folder in VSCode and run `npm install` to install all dependencies.
+
+Next, set up PostgreSQL locally and create a database named `healthcare_blockchain`. (you're gonna have enter ur own postgres password that u selected before to enter ur database)
+
+Then create a `.env` file in the project root and add these values:
+
+`DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/healthcare_blockchain"`
+`SESSION_SECRET="your_session_secret_here"`
+`PRIVATE_KEY_SECRET="12345678901234567890123456789012"`
+
+Please replace `YOUR_PASSWORD` with your own local PostgreSQL password.
+
+After that, run `npx prisma migrate dev` and then `npx prisma generate` so Prisma can create the tables and generate the client for your local database.
+
+Once that is done, run `npm run dev` and open `http://localhost:3000` in your browser.
+
+Important notes:
+
+- please do not create a new Next.js project
+- please do not commit your `.env` file
+- each of us will use our own local PostgreSQL database
+- uploaded files are stored locally on each machine
+- if you pull new database changes later, run `npx prisma migrate dev` again
+
+For collaboration, before starting work always do `git pull origin main`, and after making changes do the normal `git add .`, `git commit -m "message"`, and `git push origin main`.
+
+My part currently covers the off-chain logic and full-stack app structure, including authentication, dashboards, file upload, request flow, and database setup. You guys can now work on integrating the blockchain logic on top of this foundation.
